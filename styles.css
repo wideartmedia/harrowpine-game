@@ -1,0 +1,105 @@
+@font-face { font-family: "Oswald"; src: url("assets/fonts/oswald-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("assets/fonts/librefranklin.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --ash: #0e1110;
+  --pine: #161a18;
+  --line: #2b322e;
+  --bone: #e6e2d6;
+  --muted: #a9aa9c;
+  --amber: #d98a52;
+  --side: clamp(1.25rem, 6vw, 6rem);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ash); color: var(--bone); font: 400 1.0625rem/1.65 "Libre Franklin", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+
+.skip { position: absolute; left: -999px; top: 0; z-index: 3; padding: .75rem 1rem; background: var(--bone); color: var(--ash); }
+.skip:focus { left: 0; }
+
+/* Hero */
+.hero { position: relative; display: grid; align-items: end; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.hero-image { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--hero-x, 50%) 50%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0e1110 0, #0e1110a6 14%, #0e111080 40%, #0e111026 66%, #0e111000 82%, #0e111040 100%); }
+.hero-text { position: relative; z-index: 1; padding: 30vh var(--side) clamp(2.5rem, 9vh, 6rem); }
+h1 { position: relative; width: min(100%, 46rem); padding-right: 1.5rem; line-height: 0; }
+.tm { position: absolute; right: 0; top: 9%; font-size: 1rem; line-height: 1; color: var(--bone); font-weight: 400; }
+.tagline { margin-top: 2rem; max-width: 46rem; text-wrap: balance; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; }
+.status { margin-top: .75rem; color: #d2cfc2; }
+.status span { color: var(--amber); margin: 0 .35em; }
+.down { display: inline-block; margin-top: 2.25rem; padding-bottom: .3rem; border-bottom: 2px solid var(--amber); text-decoration: none; font-weight: 600; transition: color .2s; }
+.down:hover { color: var(--amber); }
+
+/* Text */
+main section { padding: clamp(4.5rem, 11vw, 9rem) var(--side) 0; }
+h2 { font: 600 clamp(1.75rem, 3vw, 2.5rem)/1.15 "Oswald", sans-serif; margin-bottom: clamp(2rem, 4vw, 3.25rem); text-wrap: balance; }
+.intro p { max-width: 25em; font-size: clamp(1.375rem, 2.5vw, 2.125rem); line-height: 1.42; text-wrap: pretty; }
+.intro .quiet { margin-top: 1.25em; font-size: 1.0625rem; line-height: 1.65; color: var(--muted); }
+
+.expect dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); column-gap: clamp(2rem, 5vw, 5rem); }
+.expect dl div { padding: 1.5rem 0 1.75rem; border-top: 1px solid var(--line); }
+.expect dt { font: 600 1.25rem/1.3 "Oswald", sans-serif; }
+.expect dd { margin-top: .5rem; max-width: 34em; color: var(--muted); }
+
+/* Gallery */
+.gallery ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.25rem, 2.2vw, 2rem) clamp(.75rem, 1.4vw, 1.25rem); padding: 0; list-style: none; }
+.gallery .wide { grid-column: 1 / -1; }
+.gallery a { display: block; text-decoration: none; color: var(--muted); font-size: .9375rem; }
+.gallery img { width: 100%; background: var(--pine); transition: opacity .25s; }
+.gallery a:hover img { opacity: .78; }
+.gallery a:hover { color: var(--bone); }
+.gallery span { display: block; margin-top: .55rem; }
+
+/* System requirements */
+.specs h2 { margin-bottom: .75rem; }
+.platform { margin-bottom: clamp(2rem, 4vw, 3rem); color: var(--muted); }
+.platform strong { margin-right: .75rem; color: var(--bone); font-weight: 600; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; }
+.columns > div { padding-right: clamp(1.5rem, 4vw, 4rem); }
+.columns > div + div { padding: 0 0 0 clamp(1.5rem, 4vw, 4rem); border-left: 1px solid var(--line); }
+.specs h3 { font: 600 1.25rem/1.3 "Oswald", sans-serif; margin-bottom: 1.25rem; }
+.specs dl { display: grid; grid-template-columns: 6.5rem 1fr; gap: .8rem 1.25rem; }
+.specs dt { font-weight: 600; }
+.specs dd { color: var(--muted); text-wrap: pretty; }
+.specs dd span { display: inline-block; }
+.specs .note { margin-top: clamp(2rem, 4vw, 3rem); max-width: 44em; color: var(--muted); font-size: .9375rem; text-wrap: pretty; }
+
+/* Viewer */
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: #080a09f7; color: var(--bone); }
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: #080a09; }
+.viewer figure { width: min(100vw, 1920px); }
+.viewer img { width: 100%; max-height: 82vh; object-fit: contain; }
+.viewer figcaption { padding: .9rem 1.25rem 0; text-align: center; color: var(--muted); }
+.viewer button { position: absolute; width: 3rem; height: 3rem; border: 0; background: #0e1110b3; color: var(--bone); font: 400 1.5rem/1 "Libre Franklin", sans-serif; cursor: pointer; }
+.viewer button:hover { color: var(--amber); }
+.viewer .close { top: 1rem; right: 1rem; }
+.viewer .prev, .viewer .next { bottom: 1rem; }
+.viewer .prev { left: calc(50% - 3.25rem); }
+.viewer .next { left: calc(50% + .25rem); }
+
+/* Footer */
+footer { margin-top: clamp(5rem, 11vw, 9rem); padding: 3rem var(--side) 3.5rem; background: var(--pine); color: var(--muted); font-size: .9375rem; }
+footer p + p { margin-top: .5rem; }
+footer .name { color: var(--bone); font-weight: 600; }
+footer .note { margin-top: 1.5rem; font-size: .875rem; }
+
+@media (max-width: 44rem) {
+  .gallery ul, .columns { grid-template-columns: 1fr; }
+  .platform strong { display: block; }
+  .columns > div { padding: 0; }
+  .columns > div + div { margin-top: 2.5rem; padding: 2.5rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .hero-image { object-position: var(--hero-x-small, 50%) 50%; }
+  .tm { font-size: .75rem; }
+  h1 { padding-right: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
