@@ -41,3 +41,21 @@
     if (Math.abs(way) > 50) show(at + (way < 0 ? 1 : -1));
   });
 })();
+
+// Trailer: the player of YouTube replaces the picture after the click, nothing is loaded from there before.
+document.querySelector('.player').addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const link = e.currentTarget;
+  const box = document.createElement('div');
+  box.className = 'player';
+  const film = document.createElement('iframe');
+  film.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`;
+  film.title = 'Harrowpine cinematic trailer';
+  film.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  film.allowFullscreen = true;
+  film.referrerPolicy = 'strict-origin-when-cross-origin';
+  box.append(film);
+  link.replaceWith(box);
+  film.focus();
+});
