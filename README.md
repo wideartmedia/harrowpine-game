@@ -2,6 +2,8 @@
 
 Official website of **Harrowpine™**, an overgrown survival game in development by WIDEARTMEDIA.
 
+Instagram: [@harrowpine.game](https://www.instagram.com/harrowpine.game/)
+
 A plain static page: HTML, CSS and a little JavaScript, no trackers, no cookies.
 
 ## Copyright
